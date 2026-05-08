@@ -1,23 +1,14 @@
-const { Client, GatewayIntentBits } = require("discord.js");
+client.on("interactionCreate", async (interaction) => {
+  if (!interaction.isChatInputCommand()) return;
 
-const client = new Client({
-  intents: [GatewayIntentBits.Guilds],
-});
+  try {
+    await interaction.deferReply();
 
-const TOKEN = process.env.TOKEN;
+    if (interaction.commandName === "ping") {
+      await interaction.editReply("🏓 Pong!");
+    }
 
-// Debug check
-console.log("TOKEN CHECK:", TOKEN ? "FOUND ✅" : "MISSING ❌");
-
-if (!TOKEN) {
-  console.log("❌ TOKEN missing!");
-  process.exit(1);
-}
-
-client.once("ready", () => {
-  console.log(`🔥 Bot Online: ${client.user.tag}`);
-});
-
-client.login(TOKEN).catch((err) => {
-  console.error("❌ Login Error:", err);
+  } catch (err) {
+    console.error(err);
+  }
 });
